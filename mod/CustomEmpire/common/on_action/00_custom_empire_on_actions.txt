@@ -1,8 +1,10 @@
-# Keeps the custom_lifespan_trait on whoever currently holds e_custom_empire.
-# Both on_actions are appended to the vanilla ones (they are not overwritten).
+# Keeps the custom_lifespan_trait on whoever currently holds e_custom_empire,
+# and fires the placeholder events for title gain/loss.
+# All on_actions are appended to the vanilla ones (they are not overwritten).
 
 # Immediately grant the trait when a character gains a title (e.g. inherits or
-# conquers the custom empire). Root is the character who gained the title.
+# conquers the custom empire). Root is the character who gained the title;
+# scope:title is the title that was gained.
 on_title_gain = {
 	on_actions = {
 		custom_empire_trait_on_title_gain
@@ -17,6 +19,34 @@ custom_empire_trait_on_title_gain = {
 				NOT = { has_trait = custom_lifespan_trait }
 			}
 			add_trait = custom_lifespan_trait
+		}
+		# Fire the "title gained/inherited" event only when the custom empire
+		# itself changed hands.
+		if = {
+			limit = { scope:title = title:e_custom_empire }
+			trigger_event = {
+				id = custom_empire_events.2
+			}
+		}
+	}
+}
+
+# Fire the "title lost" event when the custom empire changes hands away.
+# Root = the previous holder; scope:title = the title that was lost;
+# scope:new_holder = the new holder.
+on_title_lost = {
+	on_actions = {
+		custom_empire_trait_on_title_lost
+	}
+}
+
+custom_empire_trait_on_title_lost = {
+	effect = {
+		if = {
+			limit = { scope:title = title:e_custom_empire }
+			trigger_event = {
+				id = custom_empire_events.3
+			}
 		}
 	}
 }
