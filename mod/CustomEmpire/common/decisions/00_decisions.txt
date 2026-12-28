@@ -42,5 +42,9 @@ custom_empire_decision = {
 		title:e_custom_empire.holder = {
 			add_trait = custom_lifespan_trait
 		}
+		# Fire the "title created" event for the ruler.
+		trigger_event = {
+			id = custom_empire_events.1
+		}
 	}
 }

@@ -1,0 +1,68 @@
+namespace = custom_empire_events
+
+# Placeholder events for the custom empire title.
+# PLACEHOLDER: event titles, descriptions and option texts are in
+# localization/english/custom_empire_l_english.yml (keys custom_empire_events.1-3).
+
+# Fired when the custom empire title is created (custom_empire_decision).
+# Root = the ruler who took the decision.
+custom_empire_events.1 = {
+	type = character_event
+	title = custom_empire_events.1.t
+	desc = custom_empire_events.1.desc
+
+	trigger = {
+		# PLACEHOLDER: add conditions for this event to fire.
+		exists = root
+	}
+
+	# PLACEHOLDER: add an immediate block to run effects when the event fires, e.g.
+	# immediate = {
+	# 	add_prestige = minor_prestige_gain
+	# }
+
+	option = {
+		# PLACEHOLDER: option text (localization key above).
+		name = custom_empire_events.1.a
+	}
+}
+
+# Fired when the custom empire title is gained, e.g. inherited (on_title_gain).
+# Root = the new holder; scope:title = the title that was gained.
+# Note: also fires at creation, because creating the title is a title gain.
+custom_empire_events.2 = {
+	type = character_event
+	title = custom_empire_events.2.t
+	desc = custom_empire_events.2.desc
+
+	trigger = {
+		# PLACEHOLDER: add conditions for this event to fire.
+		exists = root
+	}
+
+	# PLACEHOLDER: add an immediate block to run effects when the event fires.
+
+	option = {
+		name = custom_empire_events.2.a
+	}
+}
+
+# Fired when the custom empire title is lost (on_title_lost).
+# Root = the previous holder; scope:title = the title that was lost;
+# scope:new_holder = the new holder.
+custom_empire_events.3 = {
+	type = character_event
+	title = custom_empire_events.3.t
+	desc = custom_empire_events.3.desc
+
+	trigger = {
+		# PLACEHOLDER: add conditions for this event to fire.
+		exists = root
+	}
+
+	# PLACEHOLDER: add an immediate block to run effects when the event fires.
+
+	option = {
+		name = custom_empire_events.3.a
+	}
+}
