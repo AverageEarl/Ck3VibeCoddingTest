@@ -1,0 +1,10 @@
+l_english:
+ # PLACEHOLDER: title name and adjective.
+ e_custom_empire:0 "Placeholder Empire Name"
+ e_custom_empire_adj:0 "Placeholder"
+ # PLACEHOLDER: trait name and description.
+ trait_custom_lifespan_trait:0 "Placeholder Lifespan Trait"
+ trait_custom_lifespan_trait_desc:0 "Adds +50 years to life expectancy. Granted while holding the custom empire title."
+ # PLACEHOLDER: decision name and description (including its requirements).
+ decision_custom_empire_decision:0 "Placeholder Decision Name"
+ decision_custom_empire_decision_desc:0 "PLACEHOLDER: describe this decision and its requirements here."

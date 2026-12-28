@@ -1,0 +1,54 @@
+# Keeps the custom_lifespan_trait on whoever currently holds e_custom_empire.
+# Both on_actions are appended to the vanilla ones (they are not overwritten).
+
+# Immediately grant the trait when a character gains a title (e.g. inherits or
+# conquers the custom empire). Root is the character who gained the title.
+on_title_gain = {
+	on_actions = {
+		custom_empire_trait_on_title_gain
+	}
+}
+
+custom_empire_trait_on_title_gain = {
+	effect = {
+		if = {
+			limit = {
+				has_title = title:e_custom_empire
+				NOT = { has_trait = custom_lifespan_trait }
+			}
+			add_trait = custom_lifespan_trait
+		}
+	}
+}
+
+# Yearly global sync: make sure the current title holder has the trait and remove
+# it from characters who no longer hold the title. Because this runs once a year,
+# removing the trait from a previous holder can take up to a year.
+yearly_global_pulse = {
+	on_actions = {
+		custom_empire_trait_sync
+	}
+}
+
+custom_empire_trait_sync = {
+	effect = {
+		if = {
+			limit = { exists = title:e_custom_empire }
+			# Ensure the current holder has the trait.
+			title:e_custom_empire.holder = {
+				if = {
+					limit = { NOT = { has_trait = custom_lifespan_trait } }
+					add_trait = custom_lifespan_trait
+				}
+			}
+			# Remove the trait from anyone who has it but does not hold the title.
+			every_character = {
+				limit = {
+					has_trait = custom_lifespan_trait
+					NOT = { title:e_custom_empire.holder = this }
+				}
+				remove_trait = custom_lifespan_trait
+			}
+		}
+	}
+}

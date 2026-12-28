@@ -1,0 +1,10 @@
+# Placeholder lifespan trait.
+# Localization keys: trait_custom_lifespan_trait and trait_custom_lifespan_trait_desc
+# (see localization/english/custom_empire_l_english.yml).
+# The mod grants this trait to whoever holds e_custom_empire and keeps it with the title.
+custom_lifespan_trait = {
+	# PLACEHOLDER: lifespan bonus in years (life_expectancy adds years to life expectancy).
+	life_expectancy = 50
+	# The trait follows the title, not bloodlines: never pass it on to children.
+	inherit_chance = 0
+}

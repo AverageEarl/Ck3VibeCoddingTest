@@ -1,0 +1,9 @@
+# Placeholder custom title (empire tier).
+# The title is created in-game by the custom_empire_decision; it has no history entry,
+# so it does not exist until the decision is taken.
+# Localization keys: e_custom_empire and e_custom_empire_adj
+# (see localization/english/custom_empire_l_english.yml).
+e_custom_empire = {
+	# PLACEHOLDER: adjust the map color (RGB).
+	color = { 120 60 200 }
+}
